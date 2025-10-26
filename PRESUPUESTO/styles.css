@@ -1,0 +1,226 @@
+/* Variables de colores para modo claro y oscuro */
+:root {
+  --color-fondo: #f4f5f7;
+  --color-header: #1858f8;
+  --color-btn: #1858f8;
+  --color-btn-guardar: #00a13f;
+  --color-texto: #000;
+  --color-card-presupuesto: #d9fce1;
+  --color-card-gastos: #ffe2e2;
+  --color-card-disponible: #dfeaff;
+  --color-footer: #e0e0e0;
+  --color-footer-texto: #333;
+}
+
+body.dark-mode {
+  --color-fondo: #121212;
+  --color-header: #0b3c91;
+  --color-btn: #0b3c91;
+  --color-btn-guardar: #006622;
+  --color-texto: #fff;
+  --color-card-presupuesto: #144d2b;
+  --color-card-gastos: #5c1c1c;
+  --color-card-disponible: #1a2b45;
+  --color-footer: #1e1e1e;
+  --color-footer-texto: #ddd;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  background-color: var(--color-header);
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Títulos */
+h2 {
+  color: var(--color-header);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+/* Labels e Inputs */
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(24, 88, 248, 0.3);
+}
+
+/* Botones */
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background-color: var(--color-btn);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(24, 88, 248, 0.5);
+}
+
+/* Botón guardar */
+.btn-guardar {
+  background-color: var(--color-btn-guardar);
+}
+
+.btn-guardar:hover {
+  filter: brightness(0.9);
+}
+
+/* Resumen */
+.resumen {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.card {
+  flex: 1;
+  margin: 5px;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.presupuesto { background-color: var(--color-card-presupuesto); }
+.gastos { background-color: var(--color-card-gastos); }
+/* Transición arreglada para disponible */
+.disponible { 
+  background-color: var(--color-card-disponible); 
+  transition: background-color 0.3s; 
+}
+
+/* Lista de gastos */
+.lista-gastos {
+  margin-top: 25px;
+}
+
+.gasto-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+}
+
+.botones-gasto {
+  display: flex;
+  gap: 5px;
+}
+
+.gasto-item button {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-eliminar { background-color: #ff4b4b; }
+.btn-eliminar:hover { filter: brightness(0.9); }
+
+.btn-editar { background-color: #ffa600; }
+.btn-editar:hover { filter: brightness(0.9); }
+
+/* Mensaje dinámico */
+.mensaje {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 8px;
+  display: none;
+}
+
+.mensaje.ok {
+  background-color: #d6f5d6;
+  color: #006400;
+}
+
+.mensaje.error {
+  background-color: #ffdede;
+  color: #a80000;
+}
+
+.disponible.rojo {
+  background-color: #ffbdbd !important;
+  color: #a80000;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px 0;
+  background-color: var(--color-footer);
+  color: var(--color-footer-texto);
+  margin-top: 30px;
+  border-top: 1px solid #ccc;
+}
+
+/* Footer modo oscuro */
+body.dark-mode footer {
+  background-color: var(--color-footer);
+  color: var(--color-footer-texto);
+  border-top-color: #444;
+}
+
+/* Toggle Modo Oscuro / Claro */
+.modo {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
